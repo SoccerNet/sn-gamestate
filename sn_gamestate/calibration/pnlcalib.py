@@ -184,7 +184,11 @@ class PnLCalib(ImageLevelModule):
         lines = metadatas["lines_det"][0]
 
         self.cam.update(keypoints, lines)
-        final_dict = self.cam.heuristic_voting_ground(refine_lines=self.refine_lines)
+        try:
+            final_dict = self.cam.heuristic_voting_ground(refine_lines=self.refine_lines)
+        except np.linalg.LinAlgError:
+            # a degenerate set of keypoints gives a singular homography: treat it as a failed fit
+            final_dict = None
 
         if final_dict is None:
             h = None
