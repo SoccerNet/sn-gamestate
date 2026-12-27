@@ -828,7 +828,7 @@ class KeypointsDB(object):
 
     def get_keypoints2_from_tangents(self):
 
-        mask_tangents = {'Circle left': {5: [37], 25: [1]},
+        mask_tangents = {'Circle left': {5: [37], 25: [41]},
                          'Circle central': {2: [38, 39], 29: [42, 43]},
                          'Circle right': {6: [40], 26: [44]}}
 
